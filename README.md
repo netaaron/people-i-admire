@@ -2,7 +2,7 @@
 
 編著：Aaron Lee
 
-中英雙語人物誌網站，11 位人物、33 則語錄。
+中英雙語人物誌網站，12 位人物、36 則語錄。
 
 網站：https://netaaron.github.io/people-i-admire/
 

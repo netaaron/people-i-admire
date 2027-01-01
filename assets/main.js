@@ -5,6 +5,8 @@
   const year = $('#year'), out = $('#yr'), msg = $('#msg'), cur = $('.cursor i');
   const rows = $$('.chart li').map(li => ({ li, b: +li.dataset.b, d: +li.dataset.d || Infinity, age: $('.age', li) }));
   const num = ['', '一', '兩', '三', '四', '五', '六', '七', '八', '九', '十', '十一'];
+  const alive = y => rows.filter(r => y >= r.b && y <= r.d).length;
+  const most = Math.max(...rows.map(r => alive(r.b)));
   const draw = () => {
     const y = +year.value;
     let n = 0;
@@ -16,7 +18,7 @@
     });
     out.textContent = y;
     msg.textContent = n === 0 ? '這一年，他們都還沒出生。'
-      : n === rows.length ? '這一年，十一人同在世上。'
+      : n === most ? `${num[n]}人在世，人數最多。`
       : `這一年，${num[n]}人在世。`;
     year.setAttribute('aria-valuetext', `${y} 年，${n} 人在世`);
     cur.style.setProperty('--x', (y - year.min) / (year.max - year.min) * 100 + '%');
