@@ -21,34 +21,34 @@ a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
 .skip{position:fixed;left:12px;top:-60px;z-index:20;background:var(--paper);color:var(--wine);padding:6px 16px}
 .skip:focus{top:12px}
 
-/* cover: twelve busts on one level line, equal height, in order of birth */
-.hero{--b:min(100vw/12,16svh);position:relative;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:620px;background:var(--wine);color:var(--paper);overflow:hidden}
-.title{position:absolute;left:var(--pad);right:var(--pad);top:clamp(20px,4.2vh,48px)}
-.hero h1{font:400 min(12.15vw,23vh)/.98 var(--serif);letter-spacing:-.026em;margin-left:-.02em;white-space:nowrap}
-.zh-title{font:900 clamp(32px,min(3.5vw,6.2vh),60px)/1.2 var(--serif);letter-spacing:.03em;margin-top:clamp(10px,2.4vh,26px)}
-.meta{margin-top:.5em;line-height:1.7}
-.by{font:600 19px/1.6 var(--serif)}
-.by a{font:400 16px/1.6 var(--sans);margin-left:1.4em}
-.hall{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(12,1fr);align-items:end;list-style:none}
-.hall a{display:block;text-decoration:none;color:var(--k)}
-.hall img{width:var(--b);height:auto;margin:0 auto;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.plinth{display:flex;flex-direction:column;align-items:center;gap:6px;height:31svh;min-height:176px;padding-top:clamp(10px,2svh,20px);background:var(--c)}
-.py{font:400 clamp(22px,2.1vw,34px)/1.1 var(--serif)}
-.plinth b{writing-mode:vertical-rl;font:900 clamp(17px,min(1.95vw,3.3svh),34px)/1.2 var(--serif);letter-spacing:.06em}
-.hall a:focus-visible{outline-offset:-4px}
-@media (hover:hover){
-  .hall li:hover{position:relative;z-index:2}
-  .hall a:hover img{transform:scale(1.22)}
-}
+/* cover: twelve whole photographs, one size, in order of birth */
+.hero{--n:6;--r:2;--head:clamp(96px,8.6vw,172px);--cap:clamp(30px,4.2svh,40px);--y:clamp(18px,3.6svh,40px);
+  --w:min((100vw - 2*var(--pad) - 5*12px)/6,(100svh - var(--head) - 4*var(--y) - 2*var(--cap))/2*.7175);
+  display:flex;flex-direction:column;gap:var(--y);min-height:max(100svh,600px);padding:var(--y) var(--pad);background:var(--wine);color:var(--paper)}
+.title{display:flex;justify-content:space-between;align-items:flex-end;min-height:var(--head)}
+.hero h1{font:400 min(8.3vw,17svh)/.95 var(--serif);letter-spacing:-.026em;margin-left:-.02em;white-space:nowrap}
+.sub-title{flex:none;padding-bottom:.5vw}
+.zh-title{font:900 clamp(25px,2.5vw,46px)/1.2 var(--serif);letter-spacing:.03em}
+.meta{margin-top:.35em;font-size:clamp(14px,1.12vw,18px);line-height:1.6}
+.by{font:600 clamp(16px,1.3vw,21px)/1.5 var(--serif)}
+.by a{font:400 clamp(14px,1.12vw,18px)/1.5 var(--sans);margin-left:1.2em}
+.hall{display:grid;grid-template-columns:repeat(var(--n),max(var(--w),110px));justify-content:space-between;row-gap:var(--y);list-style:none}
+.hall a{display:block;text-decoration:none}
+.hall img{width:100%;height:auto}
+.cap{display:flex;gap:.5em;align-items:flex-end;height:var(--cap);white-space:nowrap}
+.cap b{font:900 clamp(16px,1.45vw,26px)/1.3 var(--serif)}
+.py{font:400 clamp(17px,1.5vw,27px)/1.25 var(--serif)}
+.hall a:focus-visible{outline-offset:5px}
+@media (hover:hover){.hall a:hover b{text-decoration:underline;text-decoration-thickness:2px;text-underline-offset:.25em}}
 
-/* the same busts again, as the edge of the page */
+/* the same photographs again, as the edge of the page */
 .rail{position:fixed;z-index:10;left:0;top:0;bottom:0;width:var(--rail);display:flex;flex-direction:column;background:var(--wine);transform:translateX(-100%);visibility:hidden;transition:transform .35s,visibility .35s}
 .rail.on{transform:none;visibility:visible}
 .rl{flex:1 1 0;min-height:0;min-width:0;overflow:hidden;background:var(--wine);transition:background .3s}
-.rl img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:.55;transition:opacity .3s}
+.rl img{width:100%;height:100%;object-fit:contain;opacity:.55;transition:opacity .3s}
 .rl:hover img,.rl:focus-visible img{opacity:.9}
 .rl:focus-visible{outline-color:var(--paper);outline-offset:-3px}
-.rl[aria-current]{background:var(--c)}
+.rl[aria-current]{background:var(--paper)}
 .rl[aria-current] img{opacity:1}
 main,footer{margin-left:var(--rail)}
 
@@ -168,27 +168,26 @@ footer section>p{margin-top:14px}
   .cols{grid-template-columns:1fr}
   dl div{grid-template-columns:6.6em 1fr}
 }
-/* cover on narrower screens: two rows of six, then three of four */
+/* cover on narrower screens: four across, then three */
 @media (max-width:1023px){
-  .hero{--n:6;--b:calc(100vw/var(--n));display:block;height:auto;min-height:0;padding-top:30px}
-  .title{position:static;padding:0 var(--pad)}
+  .hero{--n:4;--y:24px;--cap:36px;--w:calc((100vw - 2*var(--pad) - 3*12px)/4);min-height:0;padding-top:30px;padding-bottom:36px}
+  .title{display:block}
   .hero h1{font-size:min(17vw,150px);line-height:.9;white-space:normal}
   .hero h1 span{display:block}
-  .hall{position:static;grid-template-columns:repeat(var(--n),1fr);margin-top:8px}
-  .hall li{background:var(--up,transparent)}
-  .plinth{height:72px;min-height:0;gap:0;padding-top:8px}
-  .plinth b{writing-mode:horizontal-tb;font-size:19px;letter-spacing:0;white-space:nowrap}
-  .py{font-size:22px}
+  .sub-title{margin-top:20px;padding:0}
+  .zh-title{font-size:clamp(33px,5.4vw,48px)}
+  .meta{font-size:16px}
+  .by{font-size:19px}
+  .by a{font-size:16px}
+  .cap b{font-size:20px}
+  .py{font-size:20px}
 }
 @media (max-width:600px){
-  .hero{--n:4}
+  .hero{--n:3;--y:20px;--w:calc((100vw - 2*var(--pad) - 2*10px)/3)}
+  .hall{grid-template-columns:repeat(3,var(--w))}
   .hero h1{font-size:20.5vw}
-  .zh-title{font-size:min(8.6vw,40px)}
-  .meta{font-size:16px}
-  .hall{margin-top:0}
-  .plinth{height:56px;padding-top:5px}
-  .plinth b{font-size:min(3.9vw,20px)}
-  .py{font-size:19px}
+  .cap{display:block;height:auto;padding-top:5px}
+  .cap b,.py{display:block;font-size:17px;line-height:1.35}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.rail{display:none}main,footer{margin:0}.person figure{position:static}}
