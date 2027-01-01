@@ -21,8 +21,8 @@ a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
 .skip{position:fixed;left:12px;top:-60px;z-index:20;background:var(--paper);color:var(--wine);padding:6px 16px}
 .skip:focus{top:12px}
 
-/* cover: twelve busts on a rising stair, in order of birth */
-.hero{--b:min(100vw/12,16svh);--step:min(2.35svh,24px);position:relative;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:620px;background:var(--wine);color:var(--paper);overflow:hidden}
+/* cover: twelve busts on one level line, equal height, in order of birth */
+.hero{--b:min(100vw/12,16svh);position:relative;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:620px;background:var(--wine);color:var(--paper);overflow:hidden}
 .title{position:absolute;left:var(--pad);right:var(--pad);top:clamp(20px,4.2vh,48px)}
 .hero h1{font:400 min(12.15vw,23vh)/.98 var(--serif);letter-spacing:-.026em;margin-left:-.02em;white-space:nowrap}
 .zh-title{font:900 clamp(32px,min(3.5vw,6.2vh),60px)/1.2 var(--serif);letter-spacing:.03em;margin-top:clamp(10px,2.4vh,26px)}
@@ -32,9 +32,9 @@ a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
 .hall{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(12,1fr);align-items:end;list-style:none}
 .hall a{display:block;text-decoration:none;color:var(--k)}
 .hall img{width:var(--b);height:auto;margin:0 auto;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
-.plinth{display:flex;flex-direction:column;align-items:center;gap:6px;height:calc(21.5svh + var(--i)*var(--step));min-height:168px;padding-top:10px;background:var(--c)}
+.plinth{display:flex;flex-direction:column;align-items:center;gap:6px;height:31svh;min-height:176px;padding-top:clamp(10px,2svh,20px);background:var(--c)}
 .py{font:400 clamp(22px,2.1vw,34px)/1.1 var(--serif)}
-.plinth b{writing-mode:vertical-rl;font:900 clamp(17px,min(1.6vw,2.7svh),27px)/1.2 var(--serif);letter-spacing:.06em}
+.plinth b{writing-mode:vertical-rl;font:900 clamp(17px,min(1.95vw,3.3svh),34px)/1.2 var(--serif);letter-spacing:.06em}
 .hall a:focus-visible{outline-offset:-4px}
 @media (hover:hover){
   .hall li:hover{position:relative;z-index:2}
@@ -168,7 +168,7 @@ footer section>p{margin-top:14px}
   .cols{grid-template-columns:1fr}
   dl div{grid-template-columns:6.6em 1fr}
 }
-/* cover on narrower screens: two flights of six, then three of four */
+/* cover on narrower screens: two rows of six, then three of four */
 @media (max-width:1023px){
   .hero{--n:6;--b:calc(100vw/var(--n));display:block;height:auto;min-height:0;padding-top:30px}
   .title{position:static;padding:0 var(--pad)}
