@@ -21,38 +21,35 @@ a{color:inherit;text-underline-offset:.3em;text-decoration-thickness:1px}
 .skip{position:fixed;left:12px;top:-60px;z-index:20;background:var(--paper);color:var(--wine);padding:6px 16px}
 .skip:focus{top:12px}
 
-/* cover: the I is made of the people */
-.hero{position:relative;height:100vh;height:100svh;min-height:600px;background:var(--wine);color:var(--paper);overflow:hidden}
-.hero h1{font:400 min(10.8vw,25vh)/.8 var(--serif);letter-spacing:-.022em}
-.t1{position:absolute;left:var(--pad);top:calc(var(--pad) + .02em)}
-.t2{position:absolute;right:var(--pad);bottom:calc(var(--pad) + .06em)}
-.column{position:absolute;top:var(--pad);bottom:var(--pad);left:50.5%;width:14vw;display:flex;flex-direction:column}
-.serif{display:block;width:100%;height:clamp(24px,4.6vh,42px);fill:var(--paper);flex:none;margin-bottom:-1px}
-.serif.foot{transform:scaleY(-1);margin:-1px 0 0}
-.stem{flex:1;min-height:0;margin:0 17.6%;display:flex;flex-direction:column}
-.slice{flex:1 1 0;min-height:0;position:relative;transition:flex-grow .45s cubic-bezier(.2,.7,.2,1)}
-.slice img{width:100%;height:100%;object-fit:cover}
-.tag{position:absolute;left:134%;top:50%;transform:translateY(-50%);white-space:nowrap;opacity:0;transition:opacity .2s;pointer-events:none}
-.tag b{display:block;font:900 26px/1.3 var(--serif)}
-.tag i{font:italic 400 21px/1.3 var(--serif)}
-.title{position:absolute;left:var(--pad);bottom:var(--pad);line-height:1.8}
-.title p+p{margin-top:.8em}
-.zh-title{font:900 clamp(30px,3.3vw,52px)/1.2 var(--serif);letter-spacing:.03em}
-.by{font:600 21px/1.5 var(--serif)}
-@media (hover:hover) and (min-width:861px){
-  .slice:hover,.slice:focus-visible{flex-grow:3.4}
-  .slice:hover .tag,.slice:focus-visible .tag{opacity:1}
+/* cover: twelve busts on a rising stair, in order of birth */
+.hero{--b:min(100vw/12,16svh);--step:min(2.35svh,24px);position:relative;display:flex;flex-direction:column;height:100vh;height:100svh;min-height:620px;background:var(--wine);color:var(--paper);overflow:hidden}
+.title{position:absolute;left:var(--pad);right:var(--pad);top:clamp(20px,4.2vh,48px)}
+.hero h1{font:400 min(12.15vw,23vh)/.98 var(--serif);letter-spacing:-.026em;margin-left:-.02em;white-space:nowrap}
+.zh-title{font:900 clamp(32px,min(3.5vw,6.2vh),60px)/1.2 var(--serif);letter-spacing:.03em;margin-top:clamp(10px,2.4vh,26px)}
+.meta{margin-top:.5em;line-height:1.7}
+.by{font:600 19px/1.6 var(--serif)}
+.by a{font:400 16px/1.6 var(--sans);margin-left:1.4em}
+.hall{position:absolute;inset:auto 0 0;display:grid;grid-template-columns:repeat(12,1fr);align-items:end;list-style:none}
+.hall a{display:block;text-decoration:none;color:var(--k)}
+.hall img{width:var(--b);height:auto;margin:0 auto;transform-origin:50% 100%;transition:transform .35s cubic-bezier(.2,.7,.2,1)}
+.plinth{display:flex;flex-direction:column;align-items:center;gap:6px;height:calc(21.5svh + var(--i)*var(--step));min-height:168px;padding-top:10px;background:var(--c)}
+.py{font:400 clamp(22px,2.1vw,34px)/1.1 var(--serif)}
+.plinth b{writing-mode:vertical-rl;font:900 clamp(17px,min(1.6vw,2.7svh),27px)/1.2 var(--serif);letter-spacing:.06em}
+.hall a:focus-visible{outline-offset:-4px}
+@media (hover:hover){
+  .hall li:hover{position:relative;z-index:2}
+  .hall a:hover img{transform:scale(1.22)}
 }
 
-/* the I again, as the edge of the page */
+/* the same busts again, as the edge of the page */
 .rail{position:fixed;z-index:10;left:0;top:0;bottom:0;width:var(--rail);display:flex;flex-direction:column;background:var(--wine);transform:translateX(-100%);visibility:hidden;transition:transform .35s,visibility .35s}
 .rail.on{transform:none;visibility:visible}
-.rl{flex:1 1 0;min-height:0;min-width:0;overflow:hidden;transition:flex-grow .4s}
-.rl img{width:100%;height:100%;object-fit:cover;mix-blend-mode:luminosity;opacity:.5;transition:opacity .3s}
-.rl:hover img,.rl:focus-visible img{opacity:.85}
+.rl{flex:1 1 0;min-height:0;min-width:0;overflow:hidden;background:var(--wine);transition:background .3s}
+.rl img{width:100%;height:100%;object-fit:contain;object-position:50% 100%;opacity:.55;transition:opacity .3s}
+.rl:hover img,.rl:focus-visible img{opacity:.9}
 .rl:focus-visible{outline-color:var(--paper);outline-offset:-3px}
-.rl[aria-current]{flex-grow:1.7}
-.rl[aria-current] img{opacity:1;mix-blend-mode:normal}
+.rl[aria-current]{background:var(--c)}
+.rl[aria-current] img{opacity:1}
 main,footer{margin-left:var(--rail)}
 
 /* index */
@@ -144,14 +141,7 @@ footer section>p{margin-top:14px}
   .chart{--c1:190px}
 }
 @media (max-width:860px){
-  :root{--rail:0px;--pad:22px;--t:min(20.6vw,15vh)}
-  .hero h1{font-size:var(--t)}
-  .t1{top:26px}
-  .t2{bottom:26px;right:auto;left:calc(var(--pad) + 32vw + 14px);font-size:.82em}
-  .column{left:var(--pad);width:32vw;top:calc(26px + var(--t)*1.22);bottom:28px}
-  .title{left:calc(var(--pad) + 32vw + 20px);right:16px;bottom:auto;top:calc(26px + var(--t)*1.22);font-size:16px}
-  .zh-title{font-size:min(7.1vw,34px);letter-spacing:0;white-space:nowrap}
-  .tag{display:none}
+  :root{--rail:0px;--pad:22px}
   .rail{bottom:auto;right:0;width:auto;height:48px;flex-direction:row;transform:translateY(-100%)}
   .index{padding-top:88px}
   .lede br{display:none}
@@ -177,6 +167,28 @@ footer section>p{margin-top:14px}
   .pair{grid-template-columns:1fr;gap:30px}
   .cols{grid-template-columns:1fr}
   dl div{grid-template-columns:6.6em 1fr}
+}
+/* cover on narrower screens: two flights of six, then three of four */
+@media (max-width:1023px){
+  .hero{--n:6;--b:calc(100vw/var(--n));display:block;height:auto;min-height:0;padding-top:30px}
+  .title{position:static;padding:0 var(--pad)}
+  .hero h1{font-size:min(17vw,150px);line-height:.9;white-space:normal}
+  .hero h1 span{display:block}
+  .hall{position:static;grid-template-columns:repeat(var(--n),1fr);margin-top:8px}
+  .hall li{background:var(--up,transparent)}
+  .plinth{height:72px;min-height:0;gap:0;padding-top:8px}
+  .plinth b{writing-mode:horizontal-tb;font-size:19px;letter-spacing:0;white-space:nowrap}
+  .py{font-size:22px}
+}
+@media (max-width:600px){
+  .hero{--n:4}
+  .hero h1{font-size:20.5vw}
+  .zh-title{font-size:min(8.6vw,40px)}
+  .meta{font-size:16px}
+  .hall{margin-top:0}
+  .plinth{height:56px;padding-top:5px}
+  .plinth b{font-size:min(3.9vw,20px)}
+  .py{font-size:19px}
 }
 @media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}*{transition:none!important}}
 @media print{.rail{display:none}main,footer{margin:0}.person figure{position:static}}
