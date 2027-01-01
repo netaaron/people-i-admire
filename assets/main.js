@@ -3,10 +3,9 @@
 
   // Year slider: who was alive, and how old
   const year = $('#year'), out = $('#yr'), msg = $('#msg'), cur = $('.cursor i');
-  const rows = $$('.chart li').map(li => ({ li, b: +li.dataset.b, d: +li.dataset.d || Infinity, age: $('.age', li) }));
-  const num = ['', '一', '兩', '三', '四', '五', '六', '七', '八', '九', '十', '十一'];
-  const alive = y => rows.filter(r => y >= r.b && y <= r.d).length;
-  const most = Math.max(...rows.map(r => alive(r.b)));
+  const rows = $$('.chart li').map(li => ({ li, n: li.dataset.n, b: +li.dataset.b, d: +li.dataset.d || Infinity, age: $('.age', li) }));
+  const num = ['', '一', '兩', '三', '四', '五', '六', '七', '八', '九', '十', '十一', '十二'];
+  const names = f => rows.filter(f).map(r => r.n).join('、');
   const draw = () => {
     const y = +year.value;
     let n = 0;
@@ -14,13 +13,15 @@
       const on = y >= r.b && y <= r.d;
       n += on;
       r.li.classList.toggle('off', !on);
-      r.age.textContent = on ? `${y - r.b} 歲` : '';
+      r.age.textContent = on ? `${y - r.b} 歲` : y < r.b ? '未出生' : '已辭世';
     });
+    const born = names(r => r.b === y), died = names(r => r.d === y);
+    const count = n ? `${num[n]}人在世` : '都還沒出生';
+    const event = [born && `${born}出生`, died && `${died}辭世`].filter(Boolean).join('，');
     out.textContent = y;
-    msg.textContent = n === 0 ? '這一年，他們都還沒出生。'
-      : n === most ? `${num[n]}人在世，人數最多。`
-      : `這一年，${num[n]}人在世。`;
-    year.setAttribute('aria-valuetext', `${y} 年，${n} 人在世`);
+    $('b', msg).textContent = count;
+    $('i', msg).textContent = event;
+    year.setAttribute('aria-valuetext', `${y} 年，${count}${event && '，' + event}`);
     cur.style.setProperty('--x', (y - year.min) / (year.max - year.min) * 100 + '%');
   };
   year.addEventListener('input', draw);

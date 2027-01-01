@@ -57,11 +57,14 @@ main,footer{margin-left:var(--rail)}
 
 /* index */
 .index{padding:clamp(36px,5vh,64px) var(--pad) clamp(40px,6vh,80px);min-height:100vh}
-.ihead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:baseline;gap:12px 48px;margin-bottom:24px}
+.ihead{display:flex;flex-wrap:wrap;justify-content:space-between;align-items:flex-end;gap:16px 48px;margin-bottom:22px}
 .index h2,footer h2{font:900 clamp(38px,4.6vw,68px)/1.2 var(--serif)}
-.say{font:600 21px/1.4 var(--serif);display:flex;align-items:baseline;gap:18px}
+.lede{margin-top:6px;font-size:16px;line-height:1.75;color:var(--soft)}
+.say{font:600 21px/1.4 var(--serif);display:flex;align-items:flex-end;gap:18px}
+.say b,.say i{display:block;font-weight:600;font-style:normal;min-height:1.4em}
+.say i{color:var(--wine)}
 .say output{font:400 clamp(60px,7vw,104px)/.8 var(--serif);color:var(--wine);font-variant-numeric:lining-nums tabular-nums;letter-spacing:-.02em}
-.say span{min-width:12em}
+.say span{min-width:11.5em}
 .chart{--c1:230px;--c3:74px;position:relative}
 .axis,.chart li a{display:grid;grid-template-columns:var(--c1) 1fr var(--c3);column-gap:24px;align-items:center}
 .ax{grid-column:2;position:relative;height:52px;font:400 16px/1 var(--serif);color:var(--soft)}
@@ -72,7 +75,7 @@ main,footer{margin-left:var(--rail)}
 .ax input::-webkit-slider-thumb{-webkit-appearance:none;width:28px;height:28px;margin-top:-14px;border:0;border-radius:50%;background:var(--wine)}
 .ax input::-moz-range-thumb{width:28px;height:28px;border:0;border-radius:50%;background:var(--wine)}
 .cursor{position:absolute;left:calc(var(--c1) + 24px);right:calc(var(--c3) + 24px);top:38px;bottom:0;pointer-events:none;z-index:2}
-.cursor i{position:absolute;top:0;bottom:0;left:var(--x,68.367%);width:2px;margin-left:-1px;background:var(--ink)}
+.cursor i{position:absolute;top:0;bottom:0;left:var(--x,54.315%);width:2px;margin-left:-1px;background:var(--ink)}
 .chart ol{list-style:none}
 .chart li{border-bottom:1px solid var(--rule)}
 .chart li a{text-decoration:none;min-height:48px;padding:2px 0}
@@ -88,7 +91,8 @@ main,footer{margin-left:var(--rail)}
 .age{font:600 21px/1 var(--serif);text-align:right;color:var(--wine);white-space:nowrap}
 .off .bar{background:var(--blush)}
 .off .who b{color:var(--soft)}
-.note{margin-top:22px;color:var(--soft);font-size:16px}
+.off .age{font-size:16px;color:var(--soft)}
+.note{margin-top:14px;color:var(--soft);font-size:16px}
 
 /* person: the portrait holds still while a life turns into words */
 .person{display:grid;grid-template-columns:minmax(0,1fr) 44vw;grid-template-areas:"life pic" "words pic";background:var(--paper)}
@@ -148,6 +152,7 @@ footer section>p{margin-top:14px}
   .tag{display:none}
   .rail{bottom:auto;right:0;width:auto;height:48px;flex-direction:row;transform:translateY(-100%)}
   .index{padding-top:88px}
+  .lede br{display:none}
   .say{gap:12px;font-size:min(4.3vw,19px);white-space:nowrap}
   .say span{min-width:0}
   .chart{--c1:0px;--c3:52px}
